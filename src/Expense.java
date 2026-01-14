@@ -36,6 +36,6 @@ public class Expense {
         return false;
     }
     public String getExpense(){
-        return category+" $"+amount+"("+date+"): "+description+"\n";
+        return String.format("%s $%.2f (%s): %s\n", category, amount, date, description);
     }
 }

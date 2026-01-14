@@ -20,7 +20,7 @@ public class Manager {
     public double calculateTotal(){
         double total=0;
         for (Expense expense:expenses){
-            total+=expense.getAmount();
+            total+=expense.getAmount()-expense.getAmountPaid();
         }
         return total;
     }
@@ -34,12 +34,20 @@ public class Manager {
     public void completeExpense(){
         int i=0;
         int option=0;
+        if (expenses.isEmpty()){
+            System.out.println("Empty");
+            return;
+        }
         while (true) {
-            for (Expense expense: expenses){
-                i++;
-                System.out.println(i+". "+ expense.getAmount());
+            if (i==1){
+                option=1;
+                break;
             }
             try{
+                for (Expense expense: expenses){
+                    i++;
+                    System.out.println(i+". "+ expense.getAmount());
+                }
                 System.out.println("Choose between 1-"+i);
                 option=scan.nextInt();
                 if (option<1 || option>i){
@@ -56,7 +64,7 @@ public class Manager {
         Expense expense=expenses.get(option-1);
         double pay=0;
         while (true){
-            System.out.print("$"+(expense.getAmount()-expense.getAmountPaid())+" How much money will you pay for the expense: ");
+            System.out.printf("$%.2f How much money will you pay for the expense: ",expense.getAmount()-expense.getAmountPaid());
             try {
                 pay=scan.nextDouble();
                 if (pay<0){
@@ -74,12 +82,15 @@ public class Manager {
         if (paid){
             expenses.remove(expense);
         } else {
-            System.out.println("Paid $"+expense.getAmountPaid()+" out of $"+expense.getAmount());
+            System.out.printf("Paid $%.2f out of $%.2f\n", expense.getAmountPaid(), expense.getAmount());
         }
     }
 
     public String toString(){
         String allExpenses="";
+        if (expenses.isEmpty()){
+            return name+": "+age+"\nNo expenses";
+        }
         for (Expense expense: expenses){
             allExpenses+=expense.getExpense();
         }

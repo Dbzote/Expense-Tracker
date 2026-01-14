@@ -35,10 +35,10 @@ public class Main
                     boolean oneRun=true;
                     String name="";
                     while (oneRun){
+                        System.out.println("What's your name?");
+                        scan.nextLine();
+                        name=scan.nextLine();
                         try {
-                            System.out.println("What's your name?");
-                            scan.nextLine();
-                            name=scan.nextLine();
                             System.out.println("What's your age?: ");
                             age=scan.nextInt();
                             oneRun=false;
@@ -60,6 +60,10 @@ public class Main
                         int i=0;
                         boolean twoRun=true;
                         while (twoRun){
+                            if (i==1){
+                                option=1;
+                                break;
+                            }
                             for (Manager account: accounts) {
                                 i++;
                                 System.out.println(i+". "+account.getName());
@@ -117,7 +121,7 @@ public class Main
                                     chosenAccount.addExpense(amount, category, description, date);
                                 }
                                 case 2 -> {
-                                    System.out.println("The total is $"+chosenAccount.calculateTotal());
+                                    System.out.printf("The total is $.2f\n", chosenAccount.calculateTotal());
                                 }
                                 case 3 -> System.out.println(chosenAccount);
                                 case 4 -> chosenAccount.completeExpense();
@@ -132,7 +136,15 @@ public class Main
                         System.out.println("There are no accounts");
                     } else {
                         while (true){
+                            if (accounts.isEmpty()){
+                                break;
+                            }
+                            if (i==1){
+                                option=1;
+                                break;
+                            }
                             for (Manager account: accounts){
+                                i++;
                                 System.out.println(i+". "+account.getName());
                             }
                             try{
